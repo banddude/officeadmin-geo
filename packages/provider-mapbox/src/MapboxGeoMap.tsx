@@ -2,14 +2,22 @@ import { useEffect, useRef } from "react";
 import mapboxgl, { type GeoJSONSource, type Map as MapboxMap } from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type {
+  GeoMapLayerVisibility,
   GeoOperationsMapData,
   MapRoute,
   MapSite,
   MapTechnician,
 } from "@officeadmin-geo/geo-types";
+import {
+  DEFAULT_STALE_AFTER_MS,
+  MAPBOX_LAYER_IDS,
+  getMapboxLayerVisibilities,
+  routesToGeoJSON,
+  sitesToGeoJSON,
+  techniciansToGeoJSON,
+} from "./geojson";
 
 const DEFAULT_CENTER: [number, number] = [-118.2437, 34.0522];
-const STALE_AFTER_MS = 15 * 60 * 1000;
 
 export type GeoMapVisualTheme = "monochrome" | "faded";
 export type GeoMapViewMode = "2d" | "3d";
@@ -19,82 +27,24 @@ export interface MapboxGeoMapProps extends GeoOperationsMapData {
   className?: string;
   visualTheme?: GeoMapVisualTheme;
   viewMode?: GeoMapViewMode;
+  layerVisibility?: Partial<GeoMapLayerVisibility>;
+  staleAfterMs?: number;
   selectedSiteId?: string;
   selectedTechnicianId?: string;
   onSiteSelected?: (siteId: string) => void;
   onTechnicianSelected?: (technicianId: string) => void;
 }
 
-function sitesGeoJSON(sites: MapSite[]): GeoJSON.FeatureCollection {
-  return {
-    type: "FeatureCollection",
-    features: sites.map((site) => ({
-      type: "Feature",
-      id: site.id,
-      geometry: {
-        type: "Point",
-        coordinates: [site.longitude, site.latitude],
-      },
-      properties: {
-        id: site.id,
-        name: site.name,
-        status: site.status ?? "unknown",
-        category: site.category ?? "",
-      },
-    })),
-  };
-}
-
-function techniciansGeoJSON(
-  technicians: MapTechnician[],
-): GeoJSON.FeatureCollection {
-  const now = Date.now();
-
-  return {
-    type: "FeatureCollection",
-    features: technicians.map((technician) => {
-      const locationTime = technician.lastUpdatedAt
-        ? Date.parse(technician.lastUpdatedAt)
-        : Number.NaN;
-      const stale = !Number.isFinite(locationTime) || now - locationTime > STALE_AFTER_MS;
-
-      return {
-        type: "Feature",
-        id: technician.id,
-        geometry: {
-          type: "Point",
-          coordinates: [technician.longitude, technician.latitude],
-        },
-        properties: {
-          id: technician.id,
-          name: technician.name,
-          heading: technician.heading ?? 0,
-          stale,
-          status: technician.status ?? "unknown",
-        },
-      };
-    }),
-  };
-}
-
-function routesGeoJSON(routes: MapRoute[]): GeoJSON.FeatureCollection {
-  return {
-    type: "FeatureCollection",
-    features: routes
-      .filter((route) => route.points.length >= 2)
-      .map((route) => ({
-        type: "Feature",
-        id: route.id,
-        geometry: {
-          type: "LineString",
-          coordinates: route.points.map((point) => [point.longitude, point.latitude]),
-        },
-        properties: {
-          id: route.id,
-          technicianId: route.technicianId ?? "",
-        },
-      })),
-  };
+function applyLayerVisibility(
+  map: MapboxMap,
+  layerVisibility?: Partial<GeoMapLayerVisibility>,
+) {
+  const visibilities = getMapboxLayerVisibilities(layerVisibility);
+  for (const layerId of Object.values(MAPBOX_LAYER_IDS)) {
+    if (map.getLayer(layerId)) {
+      map.setLayoutProperty(layerId, "visibility", visibilities[layerId]);
+    }
+  }
 }
 
 function upsertSources(
@@ -102,10 +52,11 @@ function upsertSources(
   sites: MapSite[],
   technicians: MapTechnician[],
   routes: MapRoute[],
+  staleAfterMs = DEFAULT_STALE_AFTER_MS,
 ) {
-  const siteData = sitesGeoJSON(sites);
-  const technicianData = techniciansGeoJSON(technicians);
-  const routeData = routesGeoJSON(routes);
+  const siteData = sitesToGeoJSON(sites);
+  const technicianData = techniciansToGeoJSON(technicians, { staleAfterMs });
+  const routeData = routesToGeoJSON(routes);
 
   const existingSites = map.getSource("oa-sites") as GeoJSONSource | undefined;
   if (existingSites) {
@@ -310,6 +261,8 @@ export function MapboxGeoMap({
   className,
   visualTheme = "monochrome",
   viewMode = "3d",
+  layerVisibility,
+  staleAfterMs = DEFAULT_STALE_AFTER_MS,
   sites = [],
   technicians = [],
   routes = [],
@@ -322,9 +275,11 @@ export function MapboxGeoMap({
   const mapRef = useRef<MapboxMap | null>(null);
   const siteCallbackRef = useRef(onSiteSelected);
   const technicianCallbackRef = useRef(onTechnicianSelected);
+  const layerVisibilityRef = useRef(layerVisibility);
 
   siteCallbackRef.current = onSiteSelected;
   technicianCallbackRef.current = onTechnicianSelected;
+  layerVisibilityRef.current = layerVisibility;
 
   useEffect(() => {
     if (!containerRef.current || !accessToken || mapRef.current) return;
@@ -376,7 +331,8 @@ export function MapboxGeoMap({
         // Mapbox Standard adds configuration options over time. Core layers still work.
       }
 
-      upsertSources(map, sites, technicians, routes);
+      upsertSources(map, sites, technicians, routes, staleAfterMs);
+      applyLayerVisibility(map, layerVisibilityRef.current);
       if (!selectedSiteId && !selectedTechnicianId) {
         fitOperationsOverview(map, sites, technicians, 0, viewMode);
       }
@@ -425,10 +381,22 @@ export function MapboxGeoMap({
     const map = mapRef.current;
     if (!map) return;
 
-    const update = () => upsertSources(map, sites, technicians, routes);
+    const update = () => {
+      upsertSources(map, sites, technicians, routes, staleAfterMs);
+      applyLayerVisibility(map, layerVisibilityRef.current);
+    };
     if (map.isStyleLoaded()) update();
     else map.once("style.load", update);
-  }, [sites, technicians, routes]);
+  }, [sites, technicians, routes, staleAfterMs]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const update = () => applyLayerVisibility(map, layerVisibility);
+    if (map.isStyleLoaded()) update();
+    else map.once("style.load", update);
+  }, [layerVisibility]);
 
   useEffect(() => {
     const map = mapRef.current;
