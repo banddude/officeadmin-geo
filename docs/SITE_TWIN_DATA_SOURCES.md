@@ -110,6 +110,20 @@ Primary automatic research source for the Corralitas prototype because coverage 
 
 The resulting `StreetImageCandidate` remains provider-neutral to the core pipeline. Provider-specific panorama heading is preserved only in provenance.
 
+### Mapillary
+
+Open street-level imagery provider (`@officeadmin-geo/provider-mapillary`) backed by the Mapillary Graph API v4:
+
+```text
+GET https://graph.mapillary.com/images
+  ?fields=id,captured_at,compass_angle,computed_compass_angle,geometry,computed_geometry,sequence,thumb_2048_url,thumb_1024_url,thumb_256_url,is_pano
+  &bbox={west},{south},{east},{north}
+  &limit={limit}
+Authorization: OAuth {MAPILLARY_ACCESS_TOKEN}
+```
+
+Prefers Structure-from-Motion refined `computed_geometry` and `computed_compass_angle` when available, filters away-facing directional frames while keeping panoramas eligible, and normalizes directly into `StreetImageCandidate` with `provider: "mapillary"`. Enabled automatically in `scripts/reconstruct-site.ts` when `MAPILLARY_ACCESS_TOKEN` is set or explicitly requested via `--imagery mapillary`.
+
 ### KartaView
 
 Open automatic fallback source.

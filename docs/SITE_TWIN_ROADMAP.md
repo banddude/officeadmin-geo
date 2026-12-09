@@ -122,11 +122,11 @@ Exit criteria:
 
 ## Milestone H: automate additional imagery providers
 
-Continue adding street-level adapters behind the same interface so coverage is not dependent on one provider. Google Street View research and KartaView are now implemented; Mapillary and Look Around remain candidates.
+Continue adding street-level adapters behind the same interface so coverage is not dependent on one provider. Google Street View research, Mapillary, and KartaView are now implemented; Apple Look Around remains a candidate.
 
 Candidate research adapters:
 
-- Mapillary,
+- Mapillary (implemented via `@officeadmin-geo/provider-mapillary`, requires `MAPILLARY_ACCESS_TOKEN`),
 - Google Street View research adapter (implemented),
 - Apple Look Around research adapter,
 - other open street imagery.
