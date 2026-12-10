@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { assessFacadeComposition, bearingDegrees, extentPolygon, fuseSiteModel, polygonCentroid, rankStreetImages, selectDistinctStreetImages, type BuildingFeature, type Coordinate, type StreetImageCandidate, type VisualFacadeComponent, type VisualObservation } from "../packages/site-twin-core/src/index.ts";
 import { getLandCoverSamples, getLosAngelesSiteGeometry } from "../packages/provider-lacounty/src/index.ts";
 import { findKartaViewImages } from "../packages/provider-kartaview/src/index.ts";
+import { findMapillaryImages } from "../packages/provider-mapillary/src/index.ts";
 import { downloadGoogleStreetViewFrame, findGoogleStreetViewImages } from "../packages/provider-google-streetview-research/src/index.ts";
 import { analyzeFacadeBandsWithOllama, analyzeFacadeRegionWithOllama, analyzeImageWithOllama, analyzeSiteContextWithOllama, cropImageRegion, locateTargetHouseWithOllama, type FacadeRegionPosition, type TargetHouseRegion } from "../packages/provider-ollama/src/index.ts";
 import { geocodeAddress, getNearbyStreetContext } from "../packages/provider-openstreetmap/src/index.ts";
@@ -43,7 +44,7 @@ function argsToOptions(argv: string[]): CliOptions {
     imageLimit: Number.isFinite(imageLimit) ? imageLimit : 4,
     model: read("--model") ?? process.env.SITE_TWIN_VISION_MODEL ?? "gemma3:4b",
     noVision: argv.includes("--no-vision"),
-    imageryProviders: (read("--imagery") ?? "google,kartaview").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean),
+    imageryProviders: (read("--imagery") ?? (process.env.MAPILLARY_ACCESS_TOKEN ? "google,mapillary,kartaview" : "google,kartaview")).split(",").map((value) => value.trim().toLowerCase()).filter(Boolean),
   };
 }
 
@@ -246,6 +247,17 @@ async function main() {
       return [] as StreetImageCandidate[];
     });
     discovered.push(...google);
+  }
+
+  if (options.imageryProviders.includes("mapillary")) {
+    const mapillary = await findMapillaryImages(point, {
+      radiusM: options.radiusM,
+      selectedLimit: candidatePoolLimit,
+    }).catch((error) => {
+      console.warn(`Mapillary discovery failed: ${error instanceof Error ? error.message : String(error)}`);
+      return [] as StreetImageCandidate[];
+    });
+    discovered.push(...mapillary);
   }
 
   if (options.imageryProviders.includes("kartaview")) {
