@@ -1,12 +1,14 @@
 import { StrictMode, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  DEFAULT_LAYER_VISIBILITY,
   GeoOperationsMap,
+  type GeoMapLayerVisibility,
+  type GeoMapViewMode,
+  type GeoMapVisualTheme,
   type MapRoute,
   type MapSite,
   type MapTechnician,
-  type GeoMapViewMode,
-  type GeoMapVisualTheme,
 } from "@officeadmin-geo/geo-map";
 import "./styles.css";
 
@@ -90,6 +92,12 @@ function App() {
   const [tokenDraft, setTokenDraft] = useState("");
   const [visualTheme, setVisualTheme] = useState<GeoMapVisualTheme>("faded");
   const [viewMode, setViewMode] = useState<GeoMapViewMode>("3d");
+  const [layerVisibility, setLayerVisibility] = useState<GeoMapLayerVisibility>(() => ({
+    ...DEFAULT_LAYER_VISIBILITY,
+  }));
+  const toggleLayer = (key: keyof GeoMapLayerVisibility) => {
+    setLayerVisibility((current) => ({ ...current, [key]: !current[key] }));
+  };
   const [selectedSiteId, setSelectedSiteId] = useState<string>();
   const [selectedTechnicianId, setSelectedTechnicianId] = useState<string>();
   const selectedSite = useMemo(
@@ -203,6 +211,25 @@ function App() {
           >
             {viewMode === "3d" ? "3D" : "2D"}
           </button>
+          <span className="demo-nav-separator" aria-hidden="true" />
+          {(
+            [
+              ["sites", "Jobs"],
+              ["technicians", "Techs"],
+              ["routes", "Routes"],
+              ["labels", "Labels"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={layerVisibility[key]}
+              className={layerVisibility[key] ? "is-active" : undefined}
+              onClick={() => toggleLayer(key)}
+            >
+              {label}
+            </button>
+          ))}
         </nav>
 
         <GeoOperationsMap
@@ -210,6 +237,7 @@ function App() {
           className="map-canvas"
           visualTheme={visualTheme}
           viewMode={viewMode}
+          layerVisibility={layerVisibility}
           sites={sites}
           technicians={technicians}
           routes={routes}

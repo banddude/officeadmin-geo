@@ -44,6 +44,13 @@ export interface MapArea {
   metadata?: Record<string, unknown>;
 }
 
+export interface GeoMapLayerVisibility {
+  sites: boolean;
+  technicians: boolean;
+  routes: boolean;
+  labels: boolean;
+}
+
 export interface GeoOperationsMapData {
   sites?: MapSite[];
   technicians?: MapTechnician[];

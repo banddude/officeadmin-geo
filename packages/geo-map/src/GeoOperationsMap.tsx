@@ -1,4 +1,7 @@
-import type { GeoOperationsMapData } from "@officeadmin-geo/geo-types";
+import type {
+  GeoMapLayerVisibility,
+  GeoOperationsMapData,
+} from "@officeadmin-geo/geo-types";
 import {
   MapboxGeoMap,
   type GeoMapViewMode,
@@ -10,6 +13,8 @@ export interface GeoOperationsMapProps extends GeoOperationsMapData {
   className?: string;
   visualTheme?: GeoMapVisualTheme;
   viewMode?: GeoMapViewMode;
+  layerVisibility?: Partial<GeoMapLayerVisibility>;
+  staleAfterMs?: number;
   selectedSiteId?: string;
   selectedTechnicianId?: string;
   onSiteSelected?: (siteId: string) => void;
@@ -22,6 +27,8 @@ export function GeoOperationsMap(props: GeoOperationsMapProps) {
     className,
     visualTheme,
     viewMode,
+    layerVisibility,
+    staleAfterMs,
     sites,
     technicians,
     routes,
@@ -40,6 +47,8 @@ export function GeoOperationsMap(props: GeoOperationsMapProps) {
       className={className}
       visualTheme={visualTheme}
       viewMode={viewMode}
+      layerVisibility={layerVisibility}
+      staleAfterMs={staleAfterMs}
       sites={sites}
       technicians={technicians}
       routes={routes}
