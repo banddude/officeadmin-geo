@@ -99,11 +99,14 @@ describe("sitesToGeoJSON", () => {
       status: index % 2 === 0 ? "active" : "scheduled",
     }));
 
+    const startedAt = performance.now();
     const collection = sitesToGeoJSON(sites);
+    const elapsedMs = performance.now() - startedAt;
 
     expect(collection.features).toHaveLength(siteCount);
     expect(collection.features[0]?.id).toBe("site-0");
     expect(collection.features[siteCount - 1]?.id).toBe("site-9999");
+    expect(elapsedMs).toBeLessThan(500);
   });
 });
 
