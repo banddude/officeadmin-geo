@@ -7,8 +7,10 @@
     "build": "vite build",
     "dev": "vite --host 0.0.0.0",
     "lint": "tsc -p tsconfig.json",
-    "test": "vitest run --passWithNoTests",
-    "typecheck": "tsc -p tsconfig.json"
+    "test": "vitest run src --passWithNoTests",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
   },
   "dependencies": {
     "@officeadmin-geo/geo-map": "workspace:*",
@@ -16,6 +18,7 @@
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/react": "^19.1.11",
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^5.0.2",
