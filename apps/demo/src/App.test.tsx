@@ -194,4 +194,28 @@ describe("Demo App browser interactions", () => {
       labels: true,
     });
   });
+
+  it("supports iPhone and iPad responsive viewports and touch-safe CSS rules", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const css = fs.readFileSync(path.resolve(__dirname, "./styles.css"), "utf8");
+    expect(css).toContain("@media (max-width: 640px)");
+    expect(css).toContain("@media (min-width: 641px) and (max-width: 1024px)");
+    expect(css).toContain("env(safe-area-inset-bottom");
+    expect(css).toContain("min-height: 44px");
+
+    window.localStorage.setItem(TOKEN_STORAGE_KEY, "pk.test-token");
+    for (const [w, h] of [[390, 844], [820, 1180]]) {
+      Object.defineProperty(window, "innerWidth", { configurable: true, value: w });
+      Object.defineProperty(window, "innerHeight", { configurable: true, value: h });
+      window.dispatchEvent(new Event("resize"));
+      act(() => {
+        root.render(<App />);
+      });
+      expect(container.querySelector(".demo-nav")).not.toBeNull();
+      expect(container.querySelector(".floating-panel")).not.toBeNull();
+      expect(findButton(container, "3D")).not.toBeNull();
+      expect(findButton(container, "Jobs")).not.toBeNull();
+    }
+  });
 });

@@ -285,3 +285,58 @@ code {
   opacity: 0.38;
   cursor: default;
 }
+
+/* iPad & tablet responsive layout (641px - 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .app-shell {
+    min-height: 100dvh;
+  }
+
+  .topbar {
+    padding: calc(14px + env(safe-area-inset-top, 0px)) calc(18px + env(safe-area-inset-right, 0px)) 14px calc(18px + env(safe-area-inset-left, 0px));
+  }
+
+  .demo-nav {
+    max-width: calc(100% - 88px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .demo-nav button {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .floating-panel {
+    width: min(360px, calc(100% - 32px));
+    left: calc(16px + env(safe-area-inset-left, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* iPhone safe-area and 44px Apple HIG touch target refinements */
+@media (max-width: 640px) {
+  .app-shell {
+    min-height: 100dvh;
+  }
+
+  .topbar {
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    padding-left: calc(16px + env(safe-area-inset-left, 0px));
+    padding-right: calc(16px + env(safe-area-inset-right, 0px));
+  }
+
+  .demo-nav {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .demo-nav button {
+    min-height: 44px;
+  }
+
+  .floating-panel {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+}
