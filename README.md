@@ -19,7 +19,6 @@ packages/
   provider-openstreetmap/   Geocoding and local street context
   provider-kartaview/       Open street-image discovery/fallback
   provider-google-streetview-research/  Automatic research panorama discovery + target-facing crops
-  provider-ollama/          Local Gemma vision extraction
   provider-usgs/            USGS terrain elevation sampling
   site-twin-renderer/       Deterministic stylized Three.js renderer
 docs/
@@ -27,7 +26,7 @@ docs/
   SITE_TWIN_SPEC.md          Site Twin research product spec
   SITE_TWIN_ARCHITECTURE.md  Pipeline/package architecture
   SITE_TWIN_DATA_SOURCES.md  Geometry and imagery providers
-  SITE_TWIN_VISION.md        Gemma extraction and fusion rules
+  SITE_TWIN_VISION.md        Retired vision spec (Gemma removed Dec 10, 2026)
   SITE_TWIN_RENDERER.md      Stylized 3D renderer requirements
   SITE_TWIN_ROADMAP.md       Implementation milestones
 ```
@@ -70,8 +69,7 @@ address / coordinates
   -> Google Street View research panorama discovery + target-facing crops
   -> KartaView open-imagery fallback
   -> LA County 4-inch land-cover classification
-  -> local Ollama Gemma structured visual extraction
-  -> multi-view semantic fusion
+  -> deterministic fusion from measured data
   -> portable site-twin.json
   -> react-three-fiber stylized renderer
 ```
@@ -80,13 +78,12 @@ The first proving ground is:
 
 `2629 Corralitas Dr, Los Angeles, CA 90039`
 
-Generate it with local Gemma vision enabled:
+Generate it (deterministic, no vision model):
 
 ```bash
 pnpm site-twin:corralitas
 ```
 
-Generate measured geometry and imagery metadata without calling vision:
 
 ```bash
 pnpm exec tsx scripts/reconstruct-site.ts \

@@ -237,7 +237,7 @@ This separation is important:
 
 - GIS controls where the building is and how high its roof is in world space.
 - Terrain controls where walls meet local grade.
-- Vision controls the visible arrangement of levels, setbacks, openings, colors, and materials.
+- Measured height controls the visible arrangement of levels; neutral defaults control setbacks, openings, colors, and materials. No vision model is used (removed Dec 10, 2026).
 - Rendering controls stylization only.
 
 Context buildings may remain simplified terrain-conforming masses until they receive their own imagery reconstruction.

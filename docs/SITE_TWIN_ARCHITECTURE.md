@@ -32,7 +32,6 @@ packages/
   site-twin-core/
   provider-lacounty/
   provider-kartaview/
-  provider-ollama/
   provider-usgs/
   site-twin-renderer/
 ```
@@ -71,7 +70,7 @@ Owns automatic research discovery of nearby Google Street View panoramas and det
 3. computes the bearing from each panorama to the target parcel,
 4. converts that compass bearing into panorama X using the panorama heading,
 5. downloads only the required panorama tiles,
-6. emits a cropped target-facing JPEG for Gemma.
+6. emits a cropped target-facing JPEG for facade alignment (images are never analyzed; there is no vision step).
 
 The adapter is deliberately isolated so it can be replaced without changing core, fusion, or rendering contracts.
 
@@ -92,23 +91,6 @@ The initial flow is:
 ### provider-usgs
 
 Owns local terrain sampling through USGS EPQS. It samples a regular grid around the parcel, preserves source-resolution provenance, and returns provider-neutral `TerrainSample` values.
-
-### provider-ollama
-
-Owns local vision calls.
-
-Default research model:
-
-`gemma3:4b`
-
-Responsibilities:
-
-- accept local image file or downloaded image bytes,
-- send image plus strict schema prompt to Ollama,
-- require JSON output,
-- validate and normalize output,
-- retry malformed JSON with a correction prompt,
-- return one VisualObservation per source image.
 
 ### site-twin-renderer
 
@@ -147,10 +129,9 @@ Pipeline:
 4. choose primary building,
 5. discover street imagery around the site,
 6. rank candidates,
-7. download the top N distinct viewpoints to a temporary directory,
-8. analyze each with Gemma,
-9. fuse observations,
-10. write a portable semantic JSON artifact.
+7. keep the top N distinct viewpoints as alignment metadata (no downloads, no analysis),
+8. fuse measured facts deterministically,
+9. write a portable semantic JSON artifact.
 
 The JSON artifact contains source metadata and derived facts, not source image bytes.
 
@@ -223,8 +204,9 @@ For the research prototype:
 
 ### Vision
 
-1. local Ollama Gemma,
-2. another local vision model can be substituted through the same interface.
+Removed Dec 10, 2026 per Mike's decision. There is no vision step.
+Appearance is neutral defaults from measured data only; see
+docs/SITE_TWIN_VISION.md.
 
 ## Data lifecycle
 

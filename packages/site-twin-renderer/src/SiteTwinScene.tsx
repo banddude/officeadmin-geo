@@ -255,6 +255,33 @@ function defaultCameraPosition(model: SemanticSiteModel, view: "facade" | "overv
   const source = alignment
     ? model.imagery.find((image) => image.id === alignment.sourceImageId)
     : model.imagery[0];
+  if (!source && alignment) {
+    // No imagery: stand outside the street-facing front edge instead of a
+    // fixed diagonal that can land behind the house.
+    const building = primaryBuilding(model);
+    if (building) {
+      const ring = building.polygon.length > 1 && building.polygon[0]?.[0] === building.polygon.at(-1)?.[0] && building.polygon[0]?.[1] === building.polygon.at(-1)?.[1]
+        ? building.polygon.slice(0, -1)
+        : building.polygon;
+      const a = ring[alignment.frontEdgeIndex] ?? ring[0]!;
+      const b = ring[(alignment.frontEdgeIndex + 1) % ring.length] ?? ring[1]!;
+      const [ax, az] = localMeters(a, model.center);
+      const [bx, bz] = localMeters(b, model.center);
+      const mx = (ax + bx) / 2;
+      const mz = (az + bz) / 2;
+      const ox = mx - target[0];
+      const oz = mz - target[2];
+      const length = Math.hypot(ox, oz);
+      if (length > 1) {
+        const streetY = terrainHeightAtLocal(model, mx, mz);
+        return [
+          target[0] + (ox / length) * 28,
+          streetY + 2.05,
+          target[2] + (oz / length) * 28,
+        ];
+      }
+    }
+  }
   if (!source) return [target[0] + 22, target[1] + 6, target[2] + 22];
   const [sourceX, sourceZ] = localMeters([source.longitude, source.latitude], model.center);
   const dx = sourceX - target[0];
@@ -382,6 +409,13 @@ function targetMassingAxes(building: BuildingFeature, model: SemanticSiteModel) 
   if (source) {
     const [cameraX, cameraZ] = localMeters([source.longitude, source.latitude], model.center);
     if ((cameraX - cx) * nx + (cameraZ - cz) * nz < 0) { nx *= -1; nz *= -1; }
+  } else {
+    // No imagery: the front faces the street, so the outward normal must
+    // point from the building centroid toward the front-edge midpoint.
+    // Flip both axes together to keep the (t, n) frame right-handed.
+    const mx = (ax + bx) / 2;
+    const mz = (az + bz) / 2;
+    if ((mx - cx) * nx + (mz - cz) * nz < 0) { tx *= -1; tz *= -1; nx *= -1; nz *= -1; }
   }
 
   const projected = ring.map((position) => {
@@ -726,113 +760,6 @@ function ComponentFacadeEvidence({ component, axes }: { component: {
   );
 }
 
-function ComposedFacadeBuilding({ building, model }: { building: BuildingFeature; model: SemanticSiteModel }) {
-  const composition = model.facadeComposition;
-  if (!composition?.components.length) return null;
-  const axes = targetMassingAxes(building, model);
-  const totalHeight = renderedBuildingHeightM(building, 8.8);
-  const topY = buildingTopY(building, model);
-  const baseY = topY - totalHeight;
-  const front = model.facades.find((facade) => facade.wall === "front");
-
-  const components = composition.components
-    .filter((component) => component.confidence >= 0.35 && component.top > component.bottom)
-    .map((component) => {
-      const width = Math.max(0.75, axes.width * Math.min(1, component.width));
-      const depth = Math.max(1.1, axes.depth * Math.max(0.22, Math.min(1, component.depthFraction ?? 0.62)));
-      const centerT = Math.max(axes.minT + width / 2, Math.min(axes.maxT - width / 2, axes.minT + component.x * axes.width));
-      const frontN = axes.maxN - componentSetbackMeters(component.setback);
-      const centerN = frontN - depth / 2;
-      const bottomY = baseY + component.bottom * totalHeight;
-      const componentTopY = baseY + component.top * totalHeight;
-      const height = Math.max(0.35, componentTopY - bottomY);
-      return {
-        ...component,
-        width,
-        depth,
-        centerT,
-        centerN,
-        frontN,
-        height,
-        bottomY,
-        topY: componentTopY,
-        x: axes.cx + axes.tx * centerT + axes.nx * centerN,
-        z: axes.cz + axes.tz * centerT + axes.nz * centerN,
-      };
-    });
-
-  const hasComponentOpenings = components.some((component) => component.windowCount != null || component.hasDoor != null || component.glazing && component.glazing !== "unknown");
-
-  const facadePoint = (openingX: number, openingY: number) => {
-    const t = axes.minT + openingX * axes.width;
-    const y = baseY + openingY * totalHeight;
-    const matching = components
-      .filter((component) => component.kind !== "balcony" && t >= component.centerT - component.width / 2 - 0.15 && t <= component.centerT + component.width / 2 + 0.15 && y >= component.bottomY - 0.4 && y <= component.topY + 0.4)
-      .sort((a, b) => b.confidence - a.confidence)[0];
-    const frontN = matching?.frontN ?? axes.maxN;
-    return {
-      x: axes.cx + axes.tx * t + axes.nx * (frontN + 0.065),
-      z: axes.cz + axes.tz * t + axes.nz * (frontN + 0.065),
-    };
-  };
-
-  return (
-    <group>
-      <EvidenceSiteFront building={building} model={model} axes={axes} houseBaseY={baseY} />
-      {components.map((component, index) => {
-        if (component.kind === "balcony") {
-          return (
-            <group
-              key={`facade-component-${index}`}
-              position={[component.x + axes.nx * (component.depth * 0.35), component.bottomY, component.z + axes.nz * (component.depth * 0.35)]}
-              rotation={[0, axes.rotationY, 0]}
-            >
-              <BalconyRail width={component.width} depth={Math.max(0.85, Math.min(2.4, component.depth * 0.42))} />
-            </group>
-          );
-        }
-        const wallColor = facadeComponentColor(component.color, component.material);
-        return (
-          <group key={`facade-component-${index}`}>
-            <mesh position={[component.x, component.bottomY + component.height / 2, component.z]} rotation={[0, axes.rotationY, 0]} castShadow receiveShadow>
-              <boxGeometry args={[component.width, component.height, component.depth]} />
-              <meshPhysicalMaterial color={wallColor} roughness={component.material?.toLowerCase().includes("glass") ? 0.2 : 0.78} metalness={0} clearcoat={0.03} />
-            </mesh>
-            <mesh position={[component.x, component.topY + 0.045, component.z]} rotation={[0, axes.rotationY, 0]} castShadow receiveShadow>
-              <boxGeometry args={[component.width + 0.08, 0.09, component.depth + 0.08]} />
-              <meshStandardMaterial color={component.kind === "tower" ? "#7d8585" : COLORS.roof} roughness={0.88} />
-            </mesh>
-            <ComponentFacadeEvidence component={component} axes={axes} />
-          </group>
-        );
-      })}
-      {!hasComponentOpenings ? (front?.windows ?? []).filter((window) => window.confidence >= 0.25).map((window, index) => {
-        const point = facadePoint(window.x, window.y);
-        const width = Math.max(0.48, axes.width * Math.min(0.34, window.width));
-        const height = Math.max(0.58, totalHeight * Math.min(0.38, window.height));
-        const y = baseY + Math.max(height / 2 + 0.3, window.y * totalHeight);
-        return (
-          <group key={`composed-window-${index}`} position={[point.x, y, point.z]} rotation={[0, axes.rotationY, 0]}>
-            <mesh castShadow><boxGeometry args={[width + 0.12, height + 0.12, 0.07]} /><meshStandardMaterial color="#242b2d" roughness={0.48} /></mesh>
-            <mesh position={[0, 0, 0.043]}><planeGeometry args={[width, height]} /><meshPhysicalMaterial color="#315f73" roughness={0.08} metalness={0.04} clearcoat={0.7} side={THREE.DoubleSide} /></mesh>
-          </group>
-        );
-      }) : null}
-      {!hasComponentOpenings ? (front?.doors ?? []).filter((door) => door.confidence >= 0.2).map((door, index) => {
-        const point = facadePoint(door.x, Math.max(0.05, door.y));
-        const width = Math.max(0.9, axes.width * Math.min(0.22, door.width));
-        const height = Math.max(2.05, Math.min(2.8, totalHeight * door.height));
-        return (
-          <group key={`composed-door-${index}`} position={[point.x, baseY + height / 2 + 0.06, point.z]} rotation={[0, axes.rotationY, 0]}>
-            <mesh><boxGeometry args={[width + 0.12, height + 0.12, 0.07]} /><meshStandardMaterial color="#252d2f" roughness={0.5} /></mesh>
-            <mesh position={[0, 0, 0.043]}><planeGeometry args={[width, height]} /><meshStandardMaterial color={mapColor([door.material ?? door.color ?? "wood"], COLORS.wood)} roughness={0.72} side={THREE.DoubleSide} /></mesh>
-          </group>
-        );
-      }) : null}
-    </group>
-  );
-}
-
 function StylizedMassingBuilding({ building, model }: { building: BuildingFeature; model: SemanticSiteModel }) {
   const massing = model.massing;
   if (!massing?.volumes.length) return null;
@@ -950,6 +877,40 @@ function StylizedMassingBuilding({ building, model }: { building: BuildingFeatur
         );
       })}
 
+      {/* Street-level garage frontage. Rendered only when the measured
+          land-cover data shows paved frontage inside the parcel
+          (model.site.driveway). The door is a plain light-gray flat panel;
+          its presence is a measured-data signal, its exact style is a
+          neutral default. No color is claimed for it. */}
+      {model.site.driveway.value ? (() => {
+        const garageWidth = Math.max(3.2, Math.min(5.2, axes.width * 0.42));
+        const garageHeight = Math.max(2.1, Math.min(2.6, storyHeight * 0.8));
+        const point = pointOnFront(0.26, lowestLayout);
+        return (
+          <group key="massing-garage">
+            <group position={[point.x, visibleBaseY + garageHeight / 2 + 0.08, point.z]} rotation={[0, axes.rotationY, 0]}>
+              <mesh castShadow><boxGeometry args={[garageWidth + 0.16, garageHeight + 0.16, 0.08]} /><meshStandardMaterial color="#8f9290" roughness={0.6} /></mesh>
+              <mesh position={[0, 0, 0.052]}><planeGeometry args={[garageWidth, garageHeight]} /><meshStandardMaterial color="#c9c9c4" roughness={0.7} side={THREE.DoubleSide} /></mesh>
+              {[-0.3, 0, 0.3].map((fraction) => (
+                <mesh key={`groove-${fraction}`} position={[0, fraction * garageHeight, 0.058]}>
+                  <planeGeometry args={[garageWidth, 0.03]} />
+                  <meshStandardMaterial color="#9a9a94" roughness={0.7} side={THREE.DoubleSide} />
+                </mesh>
+              ))}
+            </group>
+            <mesh
+              position={[point.x + axes.nx * 0.65, visibleBaseY + 0.07, point.z + axes.nz * 0.65]}
+              rotation={[0, axes.rotationY, 0]}
+              receiveShadow
+              castShadow
+            >
+              <boxGeometry args={[garageWidth + 0.4, 0.12, 1.3]} />
+              <meshStandardMaterial color="#b6b1a6" roughness={0.98} />
+            </mesh>
+          </group>
+        );
+      })() : null}
+
       {(() => {
         const top = volumeLayout.at(-1)!;
         return (
@@ -965,7 +926,6 @@ function StylizedMassingBuilding({ building, model }: { building: BuildingFeatur
 
 function BuildingMass({ building, model }: { building: BuildingFeature; model: SemanticSiteModel }) {
   const representation = buildingRepresentation(model);
-  if (representation === "composed") return <ComposedFacadeBuilding building={building} model={model} />;
   if (representation === "massing") return <StylizedMassingBuilding building={building} model={model} />;
   const height = renderedBuildingHeightM(building, (model.storiesApprox?.value ?? 2) * 3.1);
   const front = model.facades.find((facade) => facade.wall === "front");

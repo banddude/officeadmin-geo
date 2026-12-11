@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
   "facadeAlignment": {
-    "frontEdgeIndex": 12,
-    "sourceImageId": "XvIF3sB19Kp-uZIgZ04mRw",
-    "confidence": 0.8714156706018784
+    "frontEdgeIndex": 19,
+    "sourceImageId": "terrain:lowest-point",
+    "confidence": 0.5
   },
   "address": "2629 Corralitas Dr, Los Angeles, CA 90039",
   "center": {
     "latitude": 34.09962,
     "longitude": -118.25278
   },
-  "generatedAt": "2026-09-05T12:05:17.902Z",
+  "generatedAt": "2026-12-10T23:39:42.922Z",
   "geometry": {
     "center": {
       "latitude": 34.09962,
       "longitude": -118.25278
     },
     "parcel": {
-      "id": "1267640",
+      "id": "1267979",
       "apn": "5440-031-019",
       "address": "2629 CORRALITAS DR",
       "polygon": [
@@ -68,7 +68,7 @@
       ],
       "provenance": {
         "provider": "lacounty-parcel",
-        "featureId": "1267640",
+        "featureId": "1267979",
         "sourceUrl": "https://rpgis.isd.lacounty.gov/arcgis/rest/services/GISNET/GISNET_Public/MapServer/333"
       }
     },
@@ -1427,484 +1427,8 @@
       }
     ],
     "primaryBuildingId": "883214",
-    "roads": [
-      {
-        "id": "osm-way-13323896",
-        "points": [
-          [
-            -118.2534393,
-            34.097298
-          ],
-          [
-            -118.2535117,
-            34.097842
-          ],
-          [
-            -118.253518,
-            34.0978892
-          ],
-          [
-            -118.2536468,
-            34.0983014
-          ],
-          [
-            -118.2536897,
-            34.0992538
-          ],
-          [
-            -118.2536983,
-            34.1001209
-          ]
-        ],
-        "kind": "track",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "13323896",
-          "details": {
-            "highway": "track",
-            "name": "Silver Lake Court"
-          }
-        }
-      },
-      {
-        "id": "osm-way-13342827",
-        "points": [
-          [
-            -118.2533466,
-            34.1002143
-          ],
-          [
-            -118.2533866,
-            34.1007684
-          ],
-          [
-            -118.253254,
-            34.1011098
-          ],
-          [
-            -118.2532372,
-            34.1015402
-          ],
-          [
-            -118.2530344,
-            34.102209
-          ]
-        ],
-        "kind": "residential",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "13342827",
-          "details": {
-            "highway": "residential",
-            "name": "Riverside Place"
-          }
-        }
-      },
-      {
-        "id": "osm-way-26940615",
-        "points": [
-          [
-            -118.2509821,
-            34.1004544
-          ],
-          [
-            -118.2513739,
-            34.0998653
-          ],
-          [
-            -118.2521268,
-            34.0988304
-          ]
-        ],
-        "kind": "motorway",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "26940615",
-          "details": {
-            "highway": "motorway",
-            "name": "Glendale Freeway"
-          }
-        }
-      },
-      {
-        "id": "osm-way-33412504",
-        "points": [
-          [
-            -118.2536983,
-            34.1001209
-          ],
-          [
-            -118.253724,
-            34.1009737
-          ],
-          [
-            -118.2536639,
-            34.1016845
-          ],
-          [
-            -118.2536061,
-            34.1022027
-          ]
-        ],
-        "kind": "unclassified",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "33412504",
-          "details": {
-            "highway": "unclassified",
-            "name": "Silver Lake Court"
-          }
-        }
-      },
-      {
-        "id": "osm-way-77467068",
-        "points": [
-          [
-            -118.2522512,
-            34.098645
-          ],
-          [
-            -118.2533262,
-            34.0970437
-          ]
-        ],
-        "kind": "motorway",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "77467068",
-          "details": {
-            "highway": "motorway",
-            "name": "Glendale Freeway"
-          }
-        }
-      },
-      {
-        "id": "osm-way-77467072",
-        "points": [
-          [
-            -118.2521268,
-            34.0988304
-          ],
-          [
-            -118.2522512,
-            34.098645
-          ]
-        ],
-        "kind": "motorway",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "77467072",
-          "details": {
-            "highway": "motorway",
-            "name": "Glendale Freeway"
-          }
-        }
-      },
-      {
-        "id": "osm-way-77467081",
-        "points": [
-          [
-            -118.2510665,
-            34.1006604
-          ],
-          [
-            -118.251274,
-            34.10026
-          ],
-          [
-            -118.2517516,
-            34.0995164
-          ],
-          [
-            -118.2521268,
-            34.0988304
-          ]
-        ],
-        "kind": "motorway_link",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "77467081",
-          "details": {
-            "highway": "motorway_link"
-          }
-        }
-      },
-      {
-        "id": "osm-way-161703640",
-        "points": [
-          [
-            -118.2523939,
-            34.0988707
-          ],
-          [
-            -118.2513739,
-            34.0983782
-          ],
-          [
-            -118.251252,
-            34.0983165
-          ],
-          [
-            -118.25119,
-            34.0982791
-          ],
-          [
-            -118.2511267,
-            34.0982643
-          ],
-          [
-            -118.2510401,
-            34.0982813
-          ],
-          [
-            -118.2509777,
-            34.0983397
-          ],
-          [
-            -118.2506039,
-            34.098657
-          ],
-          [
-            -118.2497603,
-            34.0982503
-          ]
-        ],
-        "kind": "residential",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "161703640",
-          "details": {
-            "highway": "residential",
-            "name": "Rosebud Avenue"
-          }
-        }
-      },
-      {
-        "id": "osm-way-161703649",
-        "points": [
-          [
-            -118.2531962,
-            34.0978748
-          ],
-          [
-            -118.2530609,
-            34.0979726
-          ],
-          [
-            -118.2528117,
-            34.0983566
-          ],
-          [
-            -118.2523939,
-            34.0988707
-          ],
-          [
-            -118.2518588,
-            34.0996653
-          ],
-          [
-            -118.2517879,
-            34.0997952
-          ],
-          [
-            -118.2517398,
-            34.0999873
-          ],
-          [
-            -118.2517177,
-            34.1000531
-          ],
-          [
-            -118.2516594,
-            34.100135
-          ],
-          [
-            -118.2516086,
-            34.1001878
-          ],
-          [
-            -118.2515966,
-            34.1002253
-          ],
-          [
-            -118.2515984,
-            34.1002689
-          ],
-          [
-            -118.2516266,
-            34.1003176
-          ],
-          [
-            -118.2516724,
-            34.1003608
-          ],
-          [
-            -118.2517361,
-            34.1003868
-          ],
-          [
-            -118.2522158,
-            34.1003569
-          ],
-          [
-            -118.2524386,
-            34.1003125
-          ],
-          [
-            -118.2526498,
-            34.1002362
-          ],
-          [
-            -118.2527491,
-            34.1001824
-          ],
-          [
-            -118.2527999,
-            34.1001273
-          ],
-          [
-            -118.2528654,
-            34.0999684
-          ],
-          [
-            -118.252884,
-            34.0999215
-          ],
-          [
-            -118.2529219,
-            34.0998794
-          ],
-          [
-            -118.252994,
-            34.0998289
-          ],
-          [
-            -118.2530522,
-            34.0997753
-          ],
-          [
-            -118.2531049,
-            34.0996926
-          ],
-          [
-            -118.2531742,
-            34.0995098
-          ],
-          [
-            -118.2532491,
-            34.0993169
-          ],
-          [
-            -118.253263,
-            34.0992411
-          ],
-          [
-            -118.2532642,
-            34.0991659
-          ],
-          [
-            -118.2532436,
-            34.0990865
-          ],
-          [
-            -118.2532168,
-            34.0990467
-          ],
-          [
-            -118.2531772,
-            34.0990255
-          ],
-          [
-            -118.2530901,
-            34.0990214
-          ],
-          [
-            -118.2530051,
-            34.0990322
-          ],
-          [
-            -118.2529579,
-            34.0990474
-          ],
-          [
-            -118.2528655,
-            34.0990888
-          ],
-          [
-            -118.2527694,
-            34.0991447
-          ],
-          [
-            -118.2526941,
-            34.0992144
-          ],
-          [
-            -118.252641,
-            34.0992809
-          ],
-          [
-            -118.2525984,
-            34.0993597
-          ],
-          [
-            -118.2525698,
-            34.0994294
-          ],
-          [
-            -118.2525535,
-            34.0995074
-          ],
-          [
-            -118.2525356,
-            34.0997753
-          ],
-          [
-            -118.2525069,
-            34.0998535
-          ]
-        ],
-        "kind": "residential",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "161703649",
-          "details": {
-            "highway": "residential",
-            "name": "Corralitas Drive"
-          }
-        }
-      }
-    ],
-    "sidewalks": [
-      {
-        "id": "osm-way-37924468",
-        "points": [
-          [
-            -118.2523939,
-            34.0988707
-          ],
-          [
-            -118.2524305,
-            34.098926
-          ],
-          [
-            -118.252585,
-            34.0988478
-          ],
-          [
-            -118.2529579,
-            34.0990474
-          ]
-        ],
-        "kind": "steps",
-        "provenance": {
-          "provider": "openstreetmap",
-          "featureId": "37924468",
-          "details": {
-            "highway": "steps"
-          }
-        }
-      }
-    ],
+    "roads": [],
+    "sidewalks": [],
     "terrain": [
       {
         "coordinate": {
@@ -1916,7 +1440,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -1931,7 +1455,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -1946,7 +1470,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -1961,7 +1485,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -1976,7 +1500,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -1991,7 +1515,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2006,7 +1530,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2021,7 +1545,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2036,7 +1560,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2051,7 +1575,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2066,7 +1590,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2081,7 +1605,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2096,7 +1620,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2111,7 +1635,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2126,7 +1650,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2141,7 +1665,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2156,7 +1680,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2171,7 +1695,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2186,7 +1710,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2201,7 +1725,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2216,7 +1740,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2231,7 +1755,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2246,7 +1770,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2261,7 +1785,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2276,7 +1800,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2291,7 +1815,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2306,7 +1830,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2321,7 +1845,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2336,7 +1860,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2351,7 +1875,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2366,7 +1890,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2381,7 +1905,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2396,7 +1920,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2411,7 +1935,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2426,7 +1950,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2441,7 +1965,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2456,7 +1980,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2471,7 +1995,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2486,7 +2010,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2501,7 +2025,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2516,7 +2040,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2531,7 +2055,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2546,7 +2070,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2561,7 +2085,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2576,7 +2100,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2591,7 +2115,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2606,7 +2130,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2621,7 +2145,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2636,7 +2160,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2651,7 +2175,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2666,7 +2190,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2681,7 +2205,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2696,7 +2220,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2711,7 +2235,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2726,7 +2250,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2741,7 +2265,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2756,7 +2280,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2771,7 +2295,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2786,7 +2310,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2801,7 +2325,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2816,7 +2340,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2831,7 +2355,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2846,7 +2370,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -2861,7 +2385,7 @@
           "provider": "usgs-epqs",
           "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
           "details": {
-            "rasterId": 91578,
+            "rasterId": 93447,
             "resolutionM": 1
           }
         }
@@ -31544,7 +31068,7 @@
     "provenance": [
       {
         "provider": "lacounty-parcel",
-        "featureId": "1267640",
+        "featureId": "1267979",
         "sourceUrl": "https://rpgis.isd.lacounty.gov/arcgis/rest/services/GISNET/GISNET_Public/MapServer/333"
       },
       {
@@ -31728,88 +31252,10 @@
         }
       },
       {
-        "provider": "openstreetmap",
-        "featureId": "13323896",
-        "details": {
-          "highway": "track",
-          "name": "Silver Lake Court"
-        }
-      },
-      {
-        "provider": "openstreetmap",
-        "featureId": "13342827",
-        "details": {
-          "highway": "residential",
-          "name": "Riverside Place"
-        }
-      },
-      {
-        "provider": "openstreetmap",
-        "featureId": "26940615",
-        "details": {
-          "highway": "motorway",
-          "name": "Glendale Freeway"
-        }
-      },
-      {
-        "provider": "openstreetmap",
-        "featureId": "33412504",
-        "details": {
-          "highway": "unclassified",
-          "name": "Silver Lake Court"
-        }
-      },
-      {
-        "provider": "openstreetmap",
-        "featureId": "77467068",
-        "details": {
-          "highway": "motorway",
-          "name": "Glendale Freeway"
-        }
-      },
-      {
-        "provider": "openstreetmap",
-        "featureId": "77467072",
-        "details": {
-          "highway": "motorway",
-          "name": "Glendale Freeway"
-        }
-      },
-      {
-        "provider": "openstreetmap",
-        "featureId": "77467081",
-        "details": {
-          "highway": "motorway_link"
-        }
-      },
-      {
-        "provider": "openstreetmap",
-        "featureId": "161703640",
-        "details": {
-          "highway": "residential",
-          "name": "Rosebud Avenue"
-        }
-      },
-      {
-        "provider": "openstreetmap",
-        "featureId": "161703649",
-        "details": {
-          "highway": "residential",
-          "name": "Corralitas Drive"
-        }
-      },
-      {
-        "provider": "openstreetmap",
-        "featureId": "37924468",
-        "details": {
-          "highway": "steps"
-        }
-      },
-      {
         "provider": "usgs-epqs",
         "sourceUrl": "https://epqs.nationalmap.gov/v1/json",
         "details": {
-          "rasterId": 91578,
+          "rasterId": 93447,
           "resolutionM": 1
         }
       },
@@ -31824,179 +31270,106 @@
     ]
   },
   "storiesApprox": {
-    "value": 2,
-    "confidence": 1,
-    "sourceImageIds": [
-      "XvIF3sB19Kp-uZIgZ04mRw",
-      "nEbwXhyt7GxeKcN0YYyvyQ"
-    ]
+    "value": 3,
+    "confidence": 0.8,
+    "sourceImageIds": []
   },
   "massing": {
-    "storiesVisible": 2,
+    "storiesVisible": 3,
     "stepped": true,
     "volumes": [
       {
         "level": 0,
-        "widthFraction": 0.65,
-        "depthFraction": 0.3,
+        "widthFraction": 1,
+        "depthFraction": 0.82,
         "horizontalCenter": 0.5,
-        "setback": "moderate",
-        "color": "light gray",
-        "material": "concrete",
-        "confidence": 0.98
+        "setback": "slight",
+        "confidence": 0.8
       },
       {
         "level": 1,
-        "widthFraction": 0.65,
-        "depthFraction": 0.3,
+        "widthFraction": 1,
+        "depthFraction": 1,
         "horizontalCenter": 0.5,
-        "setback": "moderate",
-        "color": "white",
-        "material": "concrete",
-        "confidence": 0.98
-      }
-    ],
-    "confidence": 0.8283677364741456,
-    "sourceImageIds": [
-      "XvIF3sB19Kp-uZIgZ04mRw"
-    ]
-  },
-  "facadeComposition": {
-    "components": [
-      {
-        "kind": "tower",
-        "x": 0.7,
-        "width": 0.2,
-        "bottom": 0.4,
-        "top": 0.9,
-        "depthFraction": 0.2,
         "setback": "none",
-        "roofType": "unknown",
-        "color": "white",
-        "material": "concrete",
-        "confidence": 0.85
+        "confidence": 0.8
       },
       {
-        "kind": "other",
-        "x": 0.3,
-        "width": 0.2,
-        "bottom": 0.4,
-        "top": 0.9,
-        "depthFraction": 0.2,
+        "level": 2,
+        "widthFraction": 1,
+        "depthFraction": 1,
+        "horizontalCenter": 0.5,
         "setback": "none",
-        "roofType": "unknown",
-        "color": "light gray",
-        "material": "concrete",
-        "confidence": 0.85
+        "confidence": 0.8
       }
     ],
-    "confidence": 0.7184822204112488,
-    "sourceImageIds": [
-      "XvIF3sB19Kp-uZIgZ04mRw"
-    ]
+    "confidence": 0.8,
+    "sourceImageIds": []
   },
   "roof": {
     "value": {
-      "type": "unknown",
-      "material": "concrete"
+      "type": "flat"
     },
-    "confidence": 0.5129089610441876,
-    "sourceImageIds": [
-      "XvIF3sB19Kp-uZIgZ04mRw",
-      "nEbwXhyt7GxeKcN0YYyvyQ"
-    ],
-    "alternatives": [
-      {
-        "value": {
-          "type": "flat"
-        },
-        "confidence": 0.4870910389558124
-      }
-    ]
+    "confidence": 0.3,
+    "sourceImageIds": []
   },
   "facades": [
     {
       "wall": "front",
       "colors": {
         "value": [
-          "gray",
           "white"
         ],
-        "confidence": 1,
-        "sourceImageIds": [
-          "XvIF3sB19Kp-uZIgZ04mRw",
-          "nEbwXhyt7GxeKcN0YYyvyQ"
-        ]
+        "confidence": 0.3,
+        "sourceImageIds": []
       },
       "materials": {
         "value": [
-          "concrete"
+          "stucco"
         ],
-        "confidence": 0.7992792744350892,
-        "sourceImageIds": [
-          "XvIF3sB19Kp-uZIgZ04mRw",
-          "nEbwXhyt7GxeKcN0YYyvyQ"
-        ]
+        "confidence": 0.3,
+        "sourceImageIds": []
       },
       "windows": [
         {
-          "x": 0.15,
-          "y": 0.6,
+          "x": 0.5,
+          "y": 0.8333333333333334,
+          "width": 0.28,
+          "height": 0.1,
+          "confidence": 0.3
+        },
+        {
+          "x": 0.22,
+          "y": 0.5,
           "width": 0.12,
-          "height": 0.23,
-          "confidence": 0.3074681266759902,
-          "color": "light gray",
-          "material": "glass"
-        },
-        {
-          "x": 0.43633528252514625,
-          "y": 0.6363352825251463,
-          "width": 0.12000000000000001,
-          "height": 0.2445341130100585,
-          "confidence": 1,
-          "color": "light gray",
-          "material": "glass"
-        },
-        {
-          "x": 0.45,
-          "y": 0.75,
-          "width": 0.11999999999999998,
-          "height": 0.25,
-          "confidence": 0.2725252405403048,
-          "color": "white",
-          "material": "glass"
-        },
-        {
-          "x": 0.6,
-          "y": 0.6,
-          "width": 0.12,
-          "height": 0.23,
-          "confidence": 0.3074681266759902,
-          "color": "light gray",
-          "material": "glass"
-        },
-        {
-          "x": 0.8,
-          "y": 0.6,
-          "width": 0.12,
-          "height": 0.23,
-          "confidence": 0.3074681266759902,
-          "color": "light gray",
-          "material": "glass"
+          "height": 0.14,
+          "confidence": 0.3
         }
       ],
-      "doors": []
+      "doors": [
+        {
+          "x": 0.68,
+          "y": 0,
+          "width": 0.1,
+          "height": 0.22537663655634804,
+          "confidence": 0.3
+        }
+      ]
     },
     {
       "wall": "rear",
       "colors": {
-        "value": [],
-        "confidence": 0,
+        "value": [
+          "white"
+        ],
+        "confidence": 0.3,
         "sourceImageIds": []
       },
       "materials": {
-        "value": [],
-        "confidence": 0,
+        "value": [
+          "stucco"
+        ],
+        "confidence": 0.3,
         "sourceImageIds": []
       },
       "windows": [],
@@ -32005,13 +31378,17 @@
     {
       "wall": "left",
       "colors": {
-        "value": [],
-        "confidence": 0,
+        "value": [
+          "white"
+        ],
+        "confidence": 0.3,
         "sourceImageIds": []
       },
       "materials": {
-        "value": [],
-        "confidence": 0,
+        "value": [
+          "stucco"
+        ],
+        "confidence": 0.3,
         "sourceImageIds": []
       },
       "windows": [],
@@ -32020,13 +31397,17 @@
     {
       "wall": "right",
       "colors": {
-        "value": [],
-        "confidence": 0,
+        "value": [
+          "white"
+        ],
+        "confidence": 0.3,
         "sourceImageIds": []
       },
       "materials": {
-        "value": [],
-        "confidence": 0,
+        "value": [
+          "stucco"
+        ],
+        "confidence": 0.3,
         "sourceImageIds": []
       },
       "windows": [],
@@ -32036,386 +31417,50 @@
   "site": {
     "stairs": {
       "value": false,
-      "confidence": 1,
+      "confidence": 0,
       "sourceImageIds": []
     },
     "retainingWalls": {
-      "value": true,
-      "confidence": 1,
-      "sourceImageIds": [
-        "XvIF3sB19Kp-uZIgZ04mRw",
-        "nEbwXhyt7GxeKcN0YYyvyQ"
-      ]
+      "value": false,
+      "confidence": 0,
+      "sourceImageIds": []
     },
     "driveway": {
-      "value": false,
-      "confidence": 1,
+      "value": true,
+      "confidence": 0.5,
       "sourceImageIds": []
     },
     "grass": {
       "value": true,
-      "confidence": 0.8081357068410662,
-      "sourceImageIds": [
-        "XvIF3sB19Kp-uZIgZ04mRw"
-      ]
+      "confidence": 0.9,
+      "sourceImageIds": []
     },
     "sidewalk": {
-      "value": true,
-      "confidence": 1,
-      "sourceImageIds": [
-        "XvIF3sB19Kp-uZIgZ04mRw",
-        "nEbwXhyt7GxeKcN0YYyvyQ"
-      ]
+      "value": false,
+      "confidence": 0,
+      "sourceImageIds": []
     },
     "curb": {
-      "value": true,
-      "confidence": 1,
-      "sourceImageIds": [
-        "XvIF3sB19Kp-uZIgZ04mRw",
-        "nEbwXhyt7GxeKcN0YYyvyQ"
-      ]
+      "value": false,
+      "confidence": 0,
+      "sourceImageIds": []
     },
     "trees": {
       "value": true,
-      "confidence": 0.8081357068410662,
-      "sourceImageIds": [
-        "XvIF3sB19Kp-uZIgZ04mRw"
-      ]
+      "confidence": 0.9,
+      "sourceImageIds": []
     },
     "fence": {
       "value": false,
-      "confidence": 1,
+      "confidence": 0,
       "sourceImageIds": []
     }
   },
-  "imagery": [
-    {
-      "id": "XvIF3sB19Kp-uZIgZ04mRw",
-      "provider": "google-streetview-research",
-      "latitude": 34.09965606017727,
-      "longitude": -118.2525614334116,
-      "capturedAt": "2022-05-01 00:00:00",
-      "imageUrl": "google-streetview-research://XvIF3sB19Kp-uZIgZ04mRw",
-      "provenance": {
-        "provider": "google-streetview-research",
-        "featureId": "XvIF3sB19Kp-uZIgZ04mRw",
-        "capturedAt": "2022-05-01 00:00:00",
-        "details": {
-          "panoramaHeadingDeg": 181.7769470214844,
-          "pitchDeg": 85.34721374511719,
-          "rollDeg": 356.2994689941406
-        }
-      },
-      "distanceToTargetM": 20.520438371991595,
-      "bearingToTargetDeg": 258.73191106892904,
-      "headingErrorDeg": 0,
-      "score": 0.8714156706018784,
-      "scoreReasons": [
-        "distance:20.5m",
-        "heading-error:0.0deg",
-        "age:4.3y"
-      ],
-      "headingDeg": 258.73191106892904
-    },
-    {
-      "id": "nEbwXhyt7GxeKcN0YYyvyQ",
-      "provider": "google-streetview-research",
-      "latitude": 34.09947039180013,
-      "longitude": -118.2525774937496,
-      "imageUrl": "google-streetview-research://nEbwXhyt7GxeKcN0YYyvyQ",
-      "provenance": {
-        "provider": "google-streetview-research",
-        "featureId": "nEbwXhyt7GxeKcN0YYyvyQ",
-        "details": {
-          "panoramaHeadingDeg": 189.9227447509766,
-          "pitchDeg": 86.1716537475586,
-          "rollDeg": 357.6427917480469,
-          "elevationM": 0
-        }
-      },
-      "distanceToTargetM": 24.988475714535515,
-      "bearingToTargetDeg": 311.73877229268663,
-      "headingErrorDeg": 0,
-      "score": 0.8275518592845903,
-      "scoreReasons": [
-        "distance:25.0m",
-        "heading-error:0.0deg"
-      ],
-      "headingDeg": 311.73877229268663
-    }
-  ],
-  "observations": [
-    {
-      "sourceImageId": "XvIF3sB19Kp-uZIgZ04mRw",
-      "visible": true,
-      "confidence": 0.97,
-      "storiesApprox": 2,
-      "roof": {
-        "type": "unknown"
-      },
-      "massing": {
-        "storiesVisible": 2,
-        "stepped": true,
-        "volumes": [
-          {
-            "level": 0,
-            "widthFraction": 0.65,
-            "depthFraction": 0.3,
-            "horizontalCenter": 0.5,
-            "setback": "moderate",
-            "color": "light gray",
-            "material": "concrete",
-            "confidence": 0.98
-          },
-          {
-            "level": 1,
-            "widthFraction": 0.65,
-            "depthFraction": 0.3,
-            "horizontalCenter": 0.5,
-            "setback": "moderate",
-            "color": "white",
-            "material": "concrete",
-            "confidence": 0.98
-          }
-        ],
-        "confidence": 0.98
-      },
-      "facadeComposition": {
-        "components": [
-          {
-            "kind": "tower",
-            "x": 0.7,
-            "width": 0.2,
-            "bottom": 0.4,
-            "top": 0.9,
-            "depthFraction": 0.2,
-            "setback": "none",
-            "roofType": "unknown",
-            "color": "white",
-            "material": "concrete",
-            "confidence": 0.85
-          },
-          {
-            "kind": "other",
-            "x": 0.3,
-            "width": 0.2,
-            "bottom": 0.4,
-            "top": 0.9,
-            "depthFraction": 0.2,
-            "setback": "none",
-            "roofType": "unknown",
-            "color": "light gray",
-            "material": "concrete",
-            "confidence": 0.85
-          }
-        ],
-        "confidence": 0.85
-      },
-      "facades": [
-        {
-          "wall": "front",
-          "confidence": 0.97,
-          "colors": [
-            "gray",
-            "white"
-          ],
-          "materials": [
-            "concrete"
-          ],
-          "windows": [
-            {
-              "x": 0.15,
-              "y": 0.6,
-              "width": 0.12,
-              "height": 0.23,
-              "confidence": 0.75,
-              "color": "light gray",
-              "material": "glass",
-              "shape": "rect"
-            },
-            {
-              "x": 0.4,
-              "y": 0.6,
-              "width": 0.12,
-              "height": 0.23,
-              "confidence": 0.75,
-              "color": "light gray",
-              "material": "glass",
-              "shape": "rect"
-            },
-            {
-              "x": 0.6,
-              "y": 0.6,
-              "width": 0.12,
-              "height": 0.23,
-              "confidence": 0.75,
-              "color": "light gray",
-              "material": "glass",
-              "shape": "rect"
-            },
-            {
-              "x": 0.8,
-              "y": 0.6,
-              "width": 0.12,
-              "height": 0.23,
-              "confidence": 0.75,
-              "color": "light gray",
-              "material": "glass",
-              "shape": "rect"
-            }
-          ],
-          "doors": []
-        }
-      ],
-      "site": {
-        "retainingWalls": true,
-        "driveway": false,
-        "grass": true,
-        "sidewalk": true,
-        "curb": true,
-        "trees": true,
-        "fence": false,
-        "dominantHardscape": "concrete"
-      },
-      "notes": []
-    },
-    {
-      "sourceImageId": "nEbwXhyt7GxeKcN0YYyvyQ",
-      "visible": true,
-      "confidence": 0.97,
-      "storiesApprox": 2,
-      "roof": {
-        "type": "flat",
-        "material": "concrete"
-      },
-      "massing": {
-        "storiesVisible": 2,
-        "stepped": false,
-        "volumes": [
-          {
-            "level": 0,
-            "widthFraction": 0.75,
-            "depthFraction": 0.3,
-            "horizontalCenter": 0.5,
-            "setback": "moderate",
-            "color": "light gray",
-            "material": "concrete",
-            "confidence": 0.98
-          },
-          {
-            "level": 1,
-            "widthFraction": 0.75,
-            "depthFraction": 0.3,
-            "horizontalCenter": 0.5,
-            "setback": "moderate",
-            "color": "light gray",
-            "material": "concrete",
-            "confidence": 0.98
-          }
-        ],
-        "confidence": 0.98
-      },
-      "facadeComposition": {
-        "components": [
-          {
-            "kind": "volume",
-            "x": 0.3,
-            "width": 0.6,
-            "bottom": 0.2,
-            "top": 0.8,
-            "depthFraction": 0.3,
-            "setback": "moderate",
-            "roofType": "flat",
-            "color": "light gray",
-            "material": "concrete",
-            "confidence": 0.95
-          },
-          {
-            "kind": "volume",
-            "x": 0.3,
-            "width": 0.6,
-            "bottom": 0.4,
-            "top": 1,
-            "depthFraction": 0.3,
-            "setback": "moderate",
-            "roofType": "flat",
-            "color": "light gray",
-            "material": "concrete",
-            "confidence": 0.95
-          }
-        ],
-        "confidence": 0.75
-      },
-      "facades": [
-        {
-          "wall": "front",
-          "confidence": 0.97,
-          "colors": [
-            "gray"
-          ],
-          "materials": [
-            "concrete"
-          ],
-          "windows": [
-            {
-              "x": 0.45,
-              "y": 0.6,
-              "width": 0.12,
-              "height": 0.25,
-              "confidence": 0.7,
-              "color": "white",
-              "material": "glass",
-              "shape": "rect"
-            },
-            {
-              "x": 0.45,
-              "y": 0.65,
-              "width": 0.12,
-              "height": 0.25,
-              "confidence": 0.7,
-              "color": "white",
-              "material": "glass",
-              "shape": "rect"
-            },
-            {
-              "x": 0.45,
-              "y": 0.7,
-              "width": 0.12,
-              "height": 0.25,
-              "confidence": 0.7,
-              "color": "white",
-              "material": "glass",
-              "shape": "rect"
-            },
-            {
-              "x": 0.45,
-              "y": 0.75,
-              "width": 0.12,
-              "height": 0.25,
-              "confidence": 0.7,
-              "color": "white",
-              "material": "glass",
-              "shape": "rect"
-            }
-          ],
-          "doors": []
-        }
-      ],
-      "site": {
-        "stairs": false,
-        "retainingWalls": true,
-        "driveway": false,
-        "grass": false,
-        "sidewalk": true,
-        "curb": true,
-        "trees": false,
-        "fence": false,
-        "dominantHardscape": "concrete"
-      },
-      "notes": []
-    }
-  ],
+  "imagery": [],
   "warnings": [
-    "Roof type is low confidence or disputed."
+    "Vision extraction removed Dec 10, 2026: appearance is neutral defaults from measured data only, no model observations.",
+    "Roof is a neutral flat default; LA County data does not record roof type.",
+    "Stories derived from measured height (9.32 m -> 3 levels at 3.05 m/level), not from imagery.",
+    "No street imagery was available for facade alignment; the front edge faces the nearest road instead."
   ]
 }
