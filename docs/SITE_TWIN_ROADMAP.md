@@ -53,17 +53,12 @@ Exit criteria:
 
 - one command either returns useful ranked street frames or explicitly reports no coverage without failing the rest of reconstruction.
 
-## Milestone D: local AI extraction
+## Milestone D: local AI extraction — RETIRED Dec 10, 2026
 
-Deliver:
-
-- Ollama client,
-- configurable model name,
-- Gemma vision prompt,
-- strict JSON parsing,
-- observation validation,
-- retry-on-invalid-output,
-- raw analysis report.
+Vision extraction was removed per Mike's decision. The Gemma/Ollama
+extractor, its prompt, and its validation/retry loop are deleted; the
+reconstruct pipeline is deterministic from measured data only. This
+section is kept as a record.
 
 Exit criteria:
 
@@ -111,7 +106,7 @@ Deliver:
 - command preset for 2629 Corralitas Dr,
 - live county geometry,
 - automatic street imagery where available,
-- local Gemma analysis where imagery exists,
+- deterministic fusion from measured data where imagery exists,
 - semantic JSON artifact,
 - browser scene,
 - reconstruction debug report.

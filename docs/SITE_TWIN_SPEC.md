@@ -18,10 +18,12 @@ Given an address, the system should automatically:
 2. load authoritative footprint and height geometry where available,
 3. discover nearby street-level imagery,
 4. rank images likely to face the target property,
-5. analyze multiple views with a local vision model,
-6. produce structured facts such as wall color, roof type, window placement, doors, stairs, retaining walls, hardscape, and vegetation,
-7. fuse those facts into a semantic scene model,
+5. derive stories and massing from measured height and footprint,
+6. apply neutral defaults for appearance the maps do not encode (flat roof, plain walls, few small openings),
+7. fuse measured facts into a semantic scene model,
 8. render a stylized 3D version of the property and immediate street context.
+
+Vision extraction was removed Dec 10, 2026 per Mike's decision; see docs/SITE_TWIN_VISION.md.
 
 The desired result is not a photorealistic copy. It is a recognizable animated representation of the actual place.
 
@@ -59,9 +61,12 @@ Examples:
 - parcel polygon beats a guessed lot boundary,
 - road centerline beats a guessed road location.
 
-### AI as structured visual extraction
+### Measured data first, neutral defaults for appearance
 
-The vision model should not generate the final scene directly. It should describe observable facts in a strict schema.
+No vision model is used. Measured geometry wins over any guess, and
+appearance the maps do not encode is rendered as plain neutral defaults
+labeled as such in the model warnings. Nothing is invented: no door
+colors, no materials beyond the defaults.
 
 Example:
 
@@ -101,9 +106,8 @@ Each observation carries confidence. The fusion stage combines evidence across i
 - LA County building footprint and height lookup,
 - nearby street imagery discovery,
 - image ranking by location and camera direction,
-- Ollama and Gemma vision extraction,
-- semantic observation schema,
-- multi-image fusion,
+- deterministic fusion from measured data,
+- neutral appearance defaults,
 - stylized Three.js rendering,
 - generated JSON artifact for a site,
 - Corralitas fixture and one-command reconstruction path.
@@ -129,7 +133,7 @@ The Corralitas run succeeds when:
 2. the real building footprint is used,
 3. the measured building height is used when available,
 4. street imagery is discovered automatically where coverage exists,
-5. Gemma returns structured observations for multiple images,
+5. stories and massing are derived from measured height,
 6. the fused scene model records confidence and provenance,
 7. the browser renders a sloped site with parcel, street, sidewalk, building, roof, major openings, stairs, vegetation, and simplified materials,
 8. a human familiar with the property can recognize it as that property rather than a generic house.

@@ -99,25 +99,10 @@ export interface StreetImageCandidate extends Coordinate {
 export type RoofType = "flat" | "gable" | "hip" | "shed" | "mansard" | "unknown";
 export type WallName = "front" | "rear" | "left" | "right" | "unknown";
 
-export interface VisualOpening {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  confidence: number;
-  color?: string;
-  material?: string;
-  shape?: "rect" | "arched" | "round" | "other";
-}
-
-export interface VisualFacadeObservation {
-  wall: WallName;
-  confidence: number;
-  colors: string[];
-  materials: string[];
-  windows: VisualOpening[];
-  doors: VisualOpening[];
-}
+// NOTE (Dec 10, 2026): the Gemma/Ollama vision extractor was removed from the
+// pipeline per Mike's decision. VisualObservation and the facade-composition
+// types that only vision produced are gone. Appearance is now neutral
+// defaults derived from measured data (see fusion.ts), not model guesses.
 
 export interface VisualMassingVolume {
   level: number;
@@ -128,71 +113,6 @@ export interface VisualMassingVolume {
   color?: string;
   material?: string;
   confidence: number;
-}
-
-
-export type FacadeComponentKind = "volume" | "tower" | "balcony" | "chimney" | "other";
-
-export interface VisualFacadeComponent {
-  kind: FacadeComponentKind;
-  x: number;
-  width: number;
-  bottom: number;
-  top: number;
-  depthFraction?: number;
-  setback?: "none" | "slight" | "moderate" | "deep" | "unknown";
-  roofType?: RoofType;
-  color?: string;
-  material?: string;
-  accentColor?: string;
-  accentMaterial?: string;
-  windowCount?: number;
-  windowOrientation?: "vertical" | "horizontal" | "mixed" | "unknown";
-  glazing?: "low" | "medium" | "high" | "unknown";
-  hasDoor?: boolean;
-  deckLocation?: "mid" | "roof" | "unknown";
-  railColor?: string;
-  confidence: number;
-}
-
-export interface VisualFacadeComposition {
-  components: VisualFacadeComponent[];
-  confidence: number;
-}
-
-export interface VisualMassingObservation {
-  storiesVisible?: number;
-  stepped?: boolean;
-  volumes: VisualMassingVolume[];
-  confidence: number;
-}
-
-export interface VisualObservation {
-  sourceImageId: string;
-  visible: boolean;
-  confidence: number;
-  storiesApprox?: number;
-  roof?: {
-    type?: RoofType;
-    color?: string;
-    material?: string;
-    rooftopDeck?: boolean;
-  };
-  massing?: VisualMassingObservation;
-  facadeComposition?: VisualFacadeComposition;
-  facades: VisualFacadeObservation[];
-  site: {
-    stairs?: boolean;
-    retainingWalls?: boolean;
-    driveway?: boolean;
-    grass?: boolean;
-    sidewalk?: boolean;
-    curb?: boolean;
-    trees?: boolean;
-    fence?: boolean;
-    dominantHardscape?: string;
-  };
-  notes?: string[];
 }
 
 export interface FusedAlternative<T> {
@@ -225,12 +145,6 @@ export interface SemanticFacade {
   doors: SemanticOpening[];
 }
 
-export interface SemanticFacadeComposition {
-  components: VisualFacadeComponent[];
-  confidence: number;
-  sourceImageIds: string[];
-}
-
 export interface SemanticMassing {
   storiesVisible?: number;
   stepped: boolean;
@@ -243,6 +157,9 @@ export interface SemanticSiteModel {
   schemaVersion: 1;
   facadeAlignment?: {
     frontEdgeIndex: number;
+    // Imagery id when a street image defines the front; a sentinel
+    // otherwise ("street:nearest-road" or "terrain:lowest-point") when the
+    // front edge was derived deterministically without vision.
     sourceImageId: string;
     confidence: number;
   };
@@ -252,7 +169,6 @@ export interface SemanticSiteModel {
   geometry: SiteGeometry;
   storiesApprox?: FusedValue<number>;
   massing?: SemanticMassing;
-  facadeComposition?: SemanticFacadeComposition;
   roof: FusedValue<{
     type: RoofType;
     color?: string;
@@ -272,7 +188,6 @@ export interface SemanticSiteModel {
     dominantHardscape?: FusedValue<string>;
   };
   imagery: StreetImageCandidate[];
-  observations: VisualObservation[];
   warnings: string[];
 }
 
@@ -282,5 +197,4 @@ export interface ReconstructionOptions {
   longitude?: number;
   imageLimit?: number;
   imageryRadiusM?: number;
-  visionModel?: string;
 }

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Use measured public geospatial data for facts that can be measured, and use vision for appearance/detail that maps do not encode.
+Use measured public geospatial data for facts that can be measured. Appearance/detail that maps do not encode is rendered as plain neutral defaults, labeled as such. No vision model is used (removed Dec 10, 2026).
 
 ## Los Angeles County prototype sources
 
@@ -106,7 +106,7 @@ interface GeocodeResult {
 
 ### Google Street View research adapter
 
-Primary automatic research source for the Corralitas prototype because coverage is substantially closer to the parcel than the available open imagery. Discovery is automatic by coordinate. The adapter ranks nearby panoramas, computes the parcel bearing, converts that heading into panorama coordinates, fetches only the necessary tiles, and emits a target-facing crop for vision analysis.
+Primary automatic research source for the Corralitas prototype because coverage is substantially closer to the parcel than the available open imagery. Discovery is automatic by coordinate. The adapter ranks nearby panoramas, computes the parcel bearing, converts that heading into panorama coordinates, fetches only the necessary tiles, and emits a target-facing crop for facade alignment. Images are never analyzed; there is no vision step.
 
 The resulting `StreetImageCandidate` remains provider-neutral to the core pipeline. Provider-specific panorama heading is preserved only in provenance.
 
